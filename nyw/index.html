@@ -256,7 +256,7 @@ button{font-family:inherit}
   <section class="hero">
     <div class="hero-copy">
       <h1>我眼中的<span class="accent">你</span>，<br>原来是这样的人。</h1>
-      <p>选一件小礼物，写一句平日里没说出口的话。它会被记录在这面墙上，也可以变成一张贺卡，送给那个人，或者发到朋友圈。</p>
+      <p>写一句平日里没说出口的「我眼中的你」。在飞书群里发一句话就能写；也可以在这里挑礼物、写留言、生成一张贺卡图，发给那个人或发朋友圈。</p>
       <div class="hero-actions">
         <button class="btn btn-primary" id="ctaBtn">写一句送出去</button>
         <button class="btn btn-secondary" id="howBtn">怎么玩？</button>
@@ -289,7 +289,6 @@ button{font-family:inherit}
     <button class="go" id="inboxGo">查收</button>
     <button class="clear" id="inboxClear" style="display:none">看全部</button>
     <span class="spacer"></span>
-    <button class="clear" id="cfgBtn" title="写入设置" style="margin-right:6px">设置</button>
     <button class="mini" id="ctaBtn2">+ 写一张</button>
   </div>
 
@@ -357,6 +356,10 @@ button{font-family:inherit}
     <div class="m-body result">
       <canvas id="posterCanvas" width="1080" height="1440" class="preview"></canvas>
       <div class="r-tip">保存下来，发给那个人，或者发个朋友圈。</div>
+      <div style="margin-top:10px;padding:10px 14px;background:#FFF8DC;border:1px dashed #E3C868;border-radius:6px;font-size:13px;line-height:1.7;text-align:left">
+        想让它出现在心意墙上？在飞书群里发：<br><b style="color:#00573C">#新年 <span id="tipAnon"></span>给 <span id="tipTo"></span> <span id="tipGift"></span> <span id="tipMsg"></span></b>
+        <button class="btn-flat" id="copyCmd" style="margin-top:8px;padding:6px 14px;font-size:12.5px">复制这句话</button>
+      </div>
       <div class="actions">
         <button class="btn-solid" id="dlBtn">保存这张图</button>
         <button class="btn-flat" id="shareBtn">复制分享文案</button>
@@ -384,30 +387,6 @@ button{font-family:inherit}
   </div>
 </div>
 
-<!-- ══ 写入设置 ══ -->
-<div class="overlay" id="cfgOverlay">
-  <div class="modal" role="dialog" aria-modal="true">
-    <div class="m-head"><div class="t">写入设置</div><div class="s">只有要写便签的人需要配置，看墙不需要</div></div>
-    <button class="close" data-close="cfgOverlay" aria-label="关闭">×</button>
-    <div class="m-body">
-      <div id="cfgStatus" style="padding:12px 14px;border-radius:6px;background:#FFF8DC;border:1px dashed #E3C868;font-size:14px;margin-bottom:16px"></div>
-      <div class="field">
-        <label for="cfgToken">GitHub 令牌（Fine-grained PAT，仅 Contents 读写）</label>
-        <input type="password" id="cfgToken" placeholder="github_pat_…" autocomplete="off">
-        <div style="display:flex;gap:10px;margin-top:12px;flex-wrap:wrap">
-          <button class="btn-solid" id="cfgSave">保存到本机浏览器</button>
-          <button class="btn-flat" id="cfgClear">清除</button>
-          <button class="btn-flat" id="cfgCopyLink" style="display:none">复制「一键开启」链接</button>
-        </div>
-      </div>
-      <p style="font-size:13px;color:#5E5E5E;line-height:1.7;margin-top:6px">
-        令牌只会保存在你这台电脑的浏览器里，不会写进页面或仓库。要让同事也能写，把「一键开启」链接发到群里，他们点开即可，只需一次。<br>
-        令牌在 GitHub 只显示一次，找不到的话到 <a href="https://github.com/settings/personal-access-tokens" target="_blank" rel="noopener">github.com/settings/personal-access-tokens</a> 重新生成一个（Repository access 选 legendcapital-geo，Permissions 只勾 Contents: Read and write）。
-      </p>
-    </div>
-  </div>
-</div>
-
 <!-- ══ 玩法 ══ -->
 <div class="overlay" id="howOverlay">
   <div class="modal" role="dialog" aria-modal="true">
@@ -417,7 +396,7 @@ button{font-family:inherit}
       <p><b style="color:var(--cang)">1. 写给谁</b>：同事的名字、昵称、花名都可以。</p>
       <p style="margin-top:8px"><b style="color:var(--cang)">2. 挑一件小礼物</b>：每件礼物都是一句没说出口的评价。</p>
       <p style="margin-top:8px"><b style="color:var(--cang)">3. 写一句「我眼中的你」</b>：一句就好，具体比华丽动人。想不出来就点一下让 Sona 帮你想。</p>
-      <p style="margin-top:14px;color:var(--ink2);font-size:14px">写好的便签会记录在这面墙上。想低调一点可以匿名。每个人都能把便签保存成图，发给对方，或者发到社交媒体。</p>
+      <p style="margin-top:14px;color:var(--ink2);font-size:14px"><b style="color:var(--cang)">最简单的方式</b>：在飞书群里直接发<br><code style="display:block;background:#F3F0E6;padding:8px 12px;border-radius:6px;margin:6px 0;font-size:13px">#新年 给 大力 一颗星 我眼中的你，是把难题拆成清单的人</code>机器人心意墙助手会帮你记到墙上，想低调就加「匿名」。<br>网页版适合慢慢挑礼物、生成漂亮的贺卡图。</p>
     </div>
   </div>
 </div>
@@ -474,92 +453,33 @@ function giftSVG(id, size){
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="${size||42}" height="${size||42}">${inner}</svg>`;
 }
 
-/* ═══════════════ 数据层（GitHub Pages 纯静态版） ═══════════════ */
-/* 读：Pages 静态 JSON（无限额）；写：GitHub Contents API（需 PAT，运行时配置）*/
-const GH = {
-  owner: 'Yanshu-legend', repo: 'legendcapital-geo', branch: 'main',
-  path: 'nyw/data/cards.json', rawBase: 'https://geo.legendcapital.com.cn/nyw/data/',
-};
-const Db = {mode:'github', cards:[], listeners:[], uid:'', userName:'', lastCard:null, detailCard:null, canWrite:false, token:''};
-
-function ghToken(){
-  if(Db.token) return Db.token;
-  try{
-    const t = localStorage.getItem('nyw_gh_token') || '';
-    Db.token = t; return t;
-  }catch(e){ return ''; }
+/* ═══════════════ 数据层（只读展示：数据由 Ask Sona 机器人从飞书群写入） ═══════════════ */
+const Db = {cards:[], listeners:[], userName:'', detailCard:null};
+const DATA_BASE = 'https://geo.legendcapital.com.cn/nyw/data/';
+async function fetchCards(){
+  const r = await fetch(DATA_BASE+'cards.json?t='+Date.now(), {cache:'no-store'});
+  if(!r.ok) return [];
+  const j = await r.json(); return Array.isArray(j)? j : (j.cards||[]);
 }
-function setGhToken(t){
-  Db.token = (t||'').trim();
-  try{ Db.token ? localStorage.setItem('nyw_gh_token', Db.token) : localStorage.removeItem('nyw_gh_token'); }catch(e){}
-  Db.canWrite = !!Db.token;
+async function fetchRoster(){
+  try{ const r = await fetch(DATA_BASE+'roster.json?t='+Date.now(), {cache:'no-store'}); if(!r.ok) return []; const j=await r.json(); return Array.isArray(j)?j:(j.names||[]); }catch(e){ return []; }
 }
-async function ghFetchCards(){
-  // Pages 静态文件，带 bust 避免缓存
-  const r = await fetch(GH.rawBase+'cards.json?t='+Date.now(), {cache:'no-store'});
-  if(!r.ok){ if(r.status===404) return []; throw new Error('HTTP '+r.status); }
-  const j = await r.json();
-  return Array.isArray(j) ? j : (j.cards||[]);
-}
-async function ghRoster(){
-  try{ const r = await fetch(GH.rawBase+'roster.json?t='+Date.now(), {cache:'no-store'}); if(!r.ok) return []; const j=await r.json(); return Array.isArray(j)?j:(j.names||[]); }catch(e){ return []; }
-}
-async function ghPutFile(path, contentObj, commitMsg){
-  const token = ghToken();
-  if(!token) throw new Error('未配置写入令牌');
-  // 取 sha
-  const head = await fetch(`https://api.github.com/repos/${GH.owner}/${GH.repo}/contents/${path}?ref=${GH.branch}`, {
-    headers:{'Authorization':'Bearer '+token, 'Accept':'application/vnd.github+json'}});
-  let sha = null;
-  if(head.ok){ sha = (await head.json()).sha; }
-  else if(head.status!==404){ throw new Error('读取 sha 失败 HTTP '+head.status); }
-  const body = {message: commitMsg, content: btoa(unescape(encodeURIComponent(JSON.stringify(contentObj)))), branch: GH.branch};
-  if(sha) body.sha = sha;
-  const put = await fetch(`https://api.github.com/repos/${GH.owner}/${GH.repo}/contents/${path}`, {
-    method:'PUT', headers:{'Authorization':'Bearer '+token, 'Accept':'application/vnd.github+json', 'Content-Type':'application/json'},
-    body: JSON.stringify(body)});
-  if(!put.ok){ const e = await put.json().catch(()=>({})); throw new Error(e.message||('写入失败 HTTP '+put.status)); }
-  return put.json();
-}
-
 async function initData(){
   try{ Db.userName = localStorage.getItem('nyw_name')||''; }catch(e){}
-  setGhToken(ghToken());
   await refreshCards();
-  // Pages 构建有延迟，写后要等一会儿；平时每 20 秒拉一次
   setInterval(refreshCards, 20000);
   return true;
 }
 let _lastSig='';
 async function refreshCards(){
   try{
-    const arr = await ghFetchCards();
+    const arr = await fetchCards();
     Db.cards = arr.map(c=>({id:c.id, to:c.to, from:c.from, anon:c.anon, gift:c.gift, message:c.message, ts:c.ts}));
     const sig = Db.cards.length+':'+(Db.cards[0]&&Db.cards[0].id);
     if(sig!==_lastSig){ _lastSig=sig; Db.listeners.forEach(fn=>fn(Db.cards)); }
-  }catch(e){ /* 静默 */ }
+  }catch(e){}
 }
-let _writeLock = Promise.resolve();
-async function saveCard(card){
-  if(!Db.canWrite){ toast('写入未配置：请在地址栏加 ?token=你的GitHub令牌'); return false; }
-  // 串行化写入，避免并发 PUT 互相覆盖
-  _writeLock = _writeLock.then(async ()=>{
-    const cur = await ghFetchCards();
-    const rec = {id:'c'+Date.now().toString(36)+Math.random().toString(36).slice(2,6), to:card.to, from:card.anon?'':card.from, anon:!!card.anon, gift:card.gift, message:card.message, ts:Date.now()};
-    cur.unshift(rec);
-    await ghPutFile(GH.path, cur.slice(0,500), 'chore(nyw): 新便签 → '+card.to);
-    // roster
-    try{
-      const names = await ghRoster();
-      if(card.to && !names.includes(card.to)){ names.push(card.to); await ghPutFile('nyw/data/roster.json', names.slice(-300), 'chore(nyw): 名字候选 +'+card.to); }
-    }catch(e){}
-    Db.lastCard = rec;
-    try{ localStorage.setItem('nyw_name', card.from||''); }catch(e){}
-    return true;
-  }).catch(e=>{ toast('保存失败：'+(e.message||e)); return false; });
-  return _writeLock;
-}
-async function rosterNames(){ return ghRoster(); }
+async function rosterNames(){ return fetchRoster(); }
 function addRosterName(){}
 
 /* ═══════════════ 海报（贺卡风，无出品方） ═══════════════ */
@@ -703,7 +623,7 @@ function renderWall(){
   $('wallCnt').textContent=cnt;
   $('inboxClear').style.display = filterName? '':'none';
   if(list.length===0){
-    wall.innerHTML=`<div class="wall-empty"><div class="big">${filterName? '还没有人写给「'+esc(filterName)+'」':'墙上还空着'}</div>${filterName? '去当第一个写的人吧。':'第一张便签，等你来写。'}</div>`;
+    wall.innerHTML=`<div class="wall-empty"><div class="big">${filterName? '还没有人写给「'+esc(filterName)+'」':'墙上还空着'}</div>${filterName? '去当第一个写的人吧。':'在飞书群里发「<b>#新年 给 某某 一颗星 我眼中的你，是……</b>」，第一张就是你的。'}</div>`;
     return;
   }
   wall.innerHTML = list.map((c,i)=>{
@@ -781,17 +701,14 @@ async function nextStep(){
   flow.step++; showStep();
 }
 async function generateCard(){
-  const card={to:flow.to, from:flow.from, anon:flow.anon, gift:flow.gift, message:flow.msg};
-  $('nextBtn').disabled=true; $('nextBtn').textContent='保存中…';
-  const ok=await saveCard(card);
-  $('nextBtn').disabled=false; $('nextBtn').textContent='生成';
-  if(!ok) return;   // 写入失败保留表单，便于重试或配置 token
+  const card={id:'local'+Date.now(), to:flow.to, from:flow.from, anon:flow.anon, gift:flow.gift, message:flow.msg, ts:Date.now()};
+  Db.lastCard = card;
   $('flowOverlay').classList.remove('on');
-  if(ok){
-    $('resultSub').textContent=`这张便签已经记在墙上，送给「${flow.to}」`;
-    await drawPoster($('posterCanvas'), Db.lastCard||card);
-    $('resultOverlay').classList.add('on');
-  }
+  $('resultSub').textContent=`这张贺卡送给「${flow.to}」`;
+  $('tipTo').textContent=flow.to; $('tipGift').textContent=GIFT_NAMES[flow.gift]||'一颗星'; $('tipMsg').textContent=flow.msg;
+  document.getElementById('tipAnon').textContent=flow.anon?'匿名 ':'';
+  await drawPoster($('posterCanvas'), card);
+  $('resultOverlay').classList.add('on');
 }
 /* 匿名切换 */
 document.addEventListener('change', e=>{
@@ -863,22 +780,6 @@ function localInspo(){
 $('ctaBtn').addEventListener('click', openFlow);
 $('ctaBtn2').addEventListener('click', openFlow);
 $('howBtn').addEventListener('click', ()=> $('howOverlay').classList.add('on'));
-$('cfgBtn').addEventListener('click', ()=>{ renderCfgStatus(); $('cfgOverlay').classList.add('on'); });
-function renderCfgStatus(){
-  const ok = !!ghToken();
-  const st = $('cfgStatus');
-  st.style.background = ok ? '#E8F5EA' : '#FFF8DC';
-  st.style.borderColor = ok ? '#8CC864' : '#E3C868';
-  st.innerHTML = ok ? '✅ 本机已配置写入权限，可以直接写便签。' : '⚠️ 本机尚未配置写入权限：能看墙，但不能写。';
-  $('cfgCopyLink').style.display = ok ? '' : 'none';
-}
-$('cfgSave').addEventListener('click', ()=>{ setGhToken($('cfgToken').value); renderCfgStatus(); toast(ghToken()? '已保存到本机浏览器' : '请粘贴令牌'); });
-$('cfgClear').addEventListener('click', ()=>{ setGhToken(''); $('cfgToken').value=''; renderCfgStatus(); toast('已清除'); });
-$('cfgCopyLink').addEventListener('click', async ()=>{
-  const link = 'https://geo.legendcapital.com.cn/nyw/?token=' + encodeURIComponent(ghToken());
-  try{ await navigator.clipboard.writeText(link); toast('已复制，去群里粘贴发送'); }
-  catch(e){ $('cfgToken').type='text'; $('cfgToken').value=link; $('cfgToken').select(); toast('请手动复制 ⌘C'); }
-});
 $('prevBtn').addEventListener('click', ()=>{ flow.step=Math.max(1,flow.step-1); showStep(); });
 $('nextBtn').addEventListener('click', nextStep);
 $('toInput').addEventListener('input', updateStep1);
@@ -887,6 +788,17 @@ $('aiHelp').addEventListener('click', aiHelp);
 $('dlBtn').addEventListener('click', ()=>downloadPoster($('posterCanvas'), Db.lastCard));
 $('shareBtn').addEventListener('click', ()=>copyShare(Db.lastCard));
 $('againBtn').addEventListener('click', ()=>{ $('resultOverlay').classList.remove('on'); openFlow(); });
+$('copyCmd').addEventListener('click', ()=>{
+  const cmd = '#新年 '+(flow.anon?'匿名 ':'')+'给 '+flow.to+' '+GIFT_NAMES[flow.gift]+' '+flow.msg;
+  copyText(cmd, '已复制，去飞书群里粘贴发送');
+});
+const GIFT_NAMES = {star:'一颗星', bamboo:'一节竹', coffee:'一杯咖啡', sunflower:'向日葵', compass:'指南针', book:'一本书', seed:'一颗种子', firework:'一朵烟花'};
+function copyText(text, okMsg){
+  const done=()=>toast(okMsg);
+  if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(done).catch(()=>fallback()); }
+  else fallback();
+  function fallback(){ const ta=document.createElement('textarea'); ta.value=text; document.body.appendChild(ta); ta.select(); try{document.execCommand('copy'); done();}catch(e){ toast('复制失败，请手动选中'); } ta.remove(); }
+}
 $('detailDl').addEventListener('click', ()=>downloadPoster($('detailCanvas'), Db.detailCard));
 $('detailShare').addEventListener('click', ()=>copyShare(Db.detailCard));
 document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>$(b.dataset.close).classList.remove('on')));
@@ -917,7 +829,6 @@ setInterval(()=>{
 
 /* ═══ 启动 ═══ */
 (async function boot(){
-  try{ const t = new URLSearchParams(location.search).get('token'); if(t){ setGhToken(t); history.replaceState(null,'',location.pathname); } }catch(e){}
 
   await warmAssets();
   await initData();
