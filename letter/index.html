@@ -753,15 +753,10 @@ async function drawPoster(canvas, card){
   ctx.fillStyle='#2B2B2B'; ctx.font='600 44px "DM Sans","Noto Serif SC",serif';
   ctx.fillText(`${d.getFullYear()}.${String(d.getMonth()+1).padStart(2,'0')}.${String(d.getDate()).padStart(2,'0')}`, nx+nw-96, ny+nh-90);
   ctx.restore();
-  // 底部：第一行祝福语居中；第二行 二维码 + Logo 并排
-  ctx.textAlign='center'; ctx.fillStyle='#00573C'; ctx.font='900 44px "Noto Serif SC","Songti SC",serif';
-  ctx.fillText('君联资本祝你新年快乐', W/2, H-300);
-  // 第二行：左侧二维码（小）+ 右侧 Logo，整体居中
-  const qrS=104, logoW=200, logoH=logoW*(imgCache.logo? imgCache.logo.height/imgCache.logo.width : 0.27);
-  const gap=56, total=qrS+gap+logoW, x0=W/2-total/2, yRow=H-135;
-  if(imgCache.qr){ ctx.fillStyle='#fff'; roundRect(ctx,x0-8,yRow-qrS-8,qrS+16,qrS+16,10); ctx.fill(); ctx.drawImage(imgCache.qr,x0,yRow-qrS,qrS,qrS);
-    ctx.fillStyle='#8E6A3C'; ctx.font='500 20px "Noto Sans SC",sans-serif'; ctx.textAlign='center'; ctx.fillText('关注君联资本', x0+qrS/2, yRow+34); }
-  if(imgCache.logo){ ctx.save(); ctx.globalAlpha=.96; ctx.drawImage(imgCache.logo, x0+qrS+gap, yRow-logoH/2-6, logoW, logoH); ctx.restore(); }
+  // 底部：只留公众号二维码（居中）
+  const qrS=150, x0=W/2-qrS/2, yTop=H-250;
+  if(imgCache.qr){ ctx.fillStyle='#fff'; roundRect(ctx,x0-10,yTop-10,qrS+20,qrS+20,12); ctx.fill(); ctx.drawImage(imgCache.qr,x0,yTop,qrS,qrS);
+    ctx.fillStyle='#8E6A3C'; ctx.font='500 22px "Noto Sans SC",sans-serif'; ctx.textAlign='center'; ctx.fillText('关注君联资本', W/2, yTop+qrS+40); }
   drawTinyGift(ctx,150,H-230,.9,'#00573C','#FFC800');
   ctx.save(); ctx.globalAlpha=.08; ctx.fillStyle='#00573C'; ctx.font='900 200px "DM Sans",sans-serif'; ctx.fillText('2027', W/2, H-60); ctx.restore();
 }
