@@ -757,7 +757,10 @@ async function nextStep(){
 }
 async function generateCard(){
   const card={to:flow.to, from:flow.from, anon:flow.anon, gift:flow.gift, message:flow.msg};
+  $('nextBtn').disabled=true; $('nextBtn').textContent='保存中…';
   const ok=await saveCard(card);
+  $('nextBtn').disabled=false; $('nextBtn').textContent='生成';
+  if(!ok) return;   // 写入失败保留表单，便于重试或配置 token
   $('flowOverlay').classList.remove('on');
   if(ok){
     $('resultSub').textContent=`这张便签已经记在墙上，送给「${flow.to}」`;
