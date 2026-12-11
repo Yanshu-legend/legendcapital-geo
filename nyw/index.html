@@ -289,6 +289,7 @@ button{font-family:inherit}
     <button class="go" id="inboxGo">查收</button>
     <button class="clear" id="inboxClear" style="display:none">看全部</button>
     <span class="spacer"></span>
+    <button class="clear" id="cfgBtn" title="写入设置" style="margin-right:6px">设置</button>
     <button class="mini" id="ctaBtn2">+ 写一张</button>
   </div>
 
@@ -379,6 +380,30 @@ button{font-family:inherit}
           <button class="btn-flat" id="detailShare">复制分享文案</button>
         </div>
       </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ 写入设置 ══ -->
+<div class="overlay" id="cfgOverlay">
+  <div class="modal" role="dialog" aria-modal="true">
+    <div class="m-head"><div class="t">写入设置</div><div class="s">只有要写便签的人需要配置，看墙不需要</div></div>
+    <button class="close" data-close="cfgOverlay" aria-label="关闭">×</button>
+    <div class="m-body">
+      <div id="cfgStatus" style="padding:12px 14px;border-radius:6px;background:#FFF8DC;border:1px dashed #E3C868;font-size:14px;margin-bottom:16px"></div>
+      <div class="field">
+        <label for="cfgToken">GitHub 令牌（Fine-grained PAT，仅 Contents 读写）</label>
+        <input type="password" id="cfgToken" placeholder="github_pat_…" autocomplete="off">
+        <div style="display:flex;gap:10px;margin-top:12px;flex-wrap:wrap">
+          <button class="btn-solid" id="cfgSave">保存到本机浏览器</button>
+          <button class="btn-flat" id="cfgClear">清除</button>
+          <button class="btn-flat" id="cfgCopyLink" style="display:none">复制「一键开启」链接</button>
+        </div>
+      </div>
+      <p style="font-size:13px;color:#5E5E5E;line-height:1.7;margin-top:6px">
+        令牌只会保存在你这台电脑的浏览器里，不会写进页面或仓库。要让同事也能写，把「一键开启」链接发到群里，他们点开即可，只需一次。<br>
+        令牌在 GitHub 只显示一次，找不到的话到 <a href="https://github.com/settings/personal-access-tokens" target="_blank" rel="noopener">github.com/settings/personal-access-tokens</a> 重新生成一个（Repository access 选 legendcapital-geo，Permissions 只勾 Contents: Read and write）。
+      </p>
     </div>
   </div>
 </div>
@@ -838,6 +863,22 @@ function localInspo(){
 $('ctaBtn').addEventListener('click', openFlow);
 $('ctaBtn2').addEventListener('click', openFlow);
 $('howBtn').addEventListener('click', ()=> $('howOverlay').classList.add('on'));
+$('cfgBtn').addEventListener('click', ()=>{ renderCfgStatus(); $('cfgOverlay').classList.add('on'); });
+function renderCfgStatus(){
+  const ok = !!ghToken();
+  const st = $('cfgStatus');
+  st.style.background = ok ? '#E8F5EA' : '#FFF8DC';
+  st.style.borderColor = ok ? '#8CC864' : '#E3C868';
+  st.innerHTML = ok ? '✅ 本机已配置写入权限，可以直接写便签。' : '⚠️ 本机尚未配置写入权限：能看墙，但不能写。';
+  $('cfgCopyLink').style.display = ok ? '' : 'none';
+}
+$('cfgSave').addEventListener('click', ()=>{ setGhToken($('cfgToken').value); renderCfgStatus(); toast(ghToken()? '已保存到本机浏览器' : '请粘贴令牌'); });
+$('cfgClear').addEventListener('click', ()=>{ setGhToken(''); $('cfgToken').value=''; renderCfgStatus(); toast('已清除'); });
+$('cfgCopyLink').addEventListener('click', async ()=>{
+  const link = 'https://geo.legendcapital.com.cn/nyw/?token=' + encodeURIComponent(ghToken());
+  try{ await navigator.clipboard.writeText(link); toast('已复制，去群里粘贴发送'); }
+  catch(e){ $('cfgToken').type='text'; $('cfgToken').value=link; $('cfgToken').select(); toast('请手动复制 ⌘C'); }
+});
 $('prevBtn').addEventListener('click', ()=>{ flow.step=Math.max(1,flow.step-1); showStep(); });
 $('nextBtn').addEventListener('click', nextStep);
 $('toInput').addEventListener('input', updateStep1);
